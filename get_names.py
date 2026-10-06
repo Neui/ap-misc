@@ -82,6 +82,7 @@ def main() -> int:
                     name = opts[None]['name']
                 if name is not None:
                     weights.possible_names.append(name)
+            weights.possible_names = list(set(weights.possible_names))
 
             all_weights.append(weights)
 
