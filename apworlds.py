@@ -95,7 +95,7 @@ class Database:
         entry = self.from_game_name.get(game_name)
         return entry.keep if entry is not None else default
 
-    def should_keep_file(self, file_name: str) -> bool:
+    def should_keep_file(self, file_name: str, default: bool = True) -> bool:
         entry = self.from_file_name.get(file_name)
         return entry.keep if entry is not None else default
 
