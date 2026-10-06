@@ -64,9 +64,10 @@ def main() -> int:
 
     log.debug("Updated %s entries, added %s entires", update_count, add_count)
 
-    # TODO: Rearrange column
-    fieldnames = list(set(itertools.chain.from_iterable(
+    fieldnames = ["name", "keep", "game"] + list(set(itertools.chain.from_iterable(
         entry.keys() for entry in db)))
+    # HACK: Deduplicate but abuse dict ordered insertion to keep it sorted
+    fieldnames = list(dict.fromkeys(fieldnames))
 
     with open(database_path, 'w', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames)
