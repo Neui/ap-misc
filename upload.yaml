@@ -73,6 +73,12 @@ message: |
   {%- for slot in mw.get_slots_by_game_name("Pokepelago") | sort(attribute="player_name") %} [{slot.player_name}](https://dowlle.github.io/PokepelagoClient?{{'host': host, 'port': port, 'name': slot.player_name, 'password': password} | urlencode}){% endfor %}
   {% endif -%}
 
+  {%- if mw.get_slots_by_game_name("Twiddly Gems") | list +%}
+
+  Quick Twiddly Gems:
+  {%- for slot in mw.get_slots_by_game_name("Twiddly Gems") | sort(attribute="player_name") %} [{slot.player_name}](https://gems.browsergam.ing/?{{'host': host, 'port': port, 'name': slot.player_name, 'password': password} | urlencode}){% endfor %}
+  {% endif -%}
+
   {'\n\n'}# Wait until after the countdown to start playing!
 
 
